@@ -1,6 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:taskmanager/App/AppColors.dart';
+import 'package:taskmanager/View/Screens/EmailVerify_screen.dart';
 import 'package:taskmanager/View/Screens/SignUp_screen.dart';
 import 'package:taskmanager/View/Widgets/BackgroundWidget.dart';
 
@@ -16,6 +17,10 @@ class SigninScreen extends StatefulWidget {
 }
 
 class _SigninScreenState extends State<SigninScreen> {
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -25,68 +30,115 @@ class _SigninScreenState extends State<SigninScreen> {
           child: Container(
             alignment: Alignment.center,
             child: SingleChildScrollView(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  SizedBox(height: 64),
-                  Text(
-                    "Get Started With :",
-                    style: TextStyle(
-                      fontSize: 28,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black,
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    SizedBox(height: 64),
+                    Text(
+                      "Get Started With :",
+                      style: TextStyle(
+                        fontSize: 28,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.black,
+                      ),
                     ),
-                  ),
-                  SizedBox(height: 32),
-                  TextFormField(decoration: InputDecoration(hintText: 'Email')),
-                  SizedBox(height: 8),
-                  TextFormField(
-                    decoration: InputDecoration(hintText: 'Password'),
-                  ),
-                  SizedBox(height: 8),
-                  AuthButton(text: 'SignIn'),
-                  SizedBox(height: 64),
-                  Column(
-                    children: [
-                      GestureDetector(
-                        onTap: () {},
-                        child: Text(
-                          'Forget password',
-                          style: TextStyle(
-                            color: Colors.grey,
-                            fontSize: 20,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                      SizedBox(height: 8),
-                      RichText(
-                        text: TextSpan(
-                          text: "Don't have an account  ",
-                          style: TextStyle(color: Colors.black, fontSize: 18),
-                          children: [
-                            TextSpan(
-                              text: "SignUp",
-                              style: TextStyle(
-                                color: AppColors.themeColors1,
-                                fontSize: 18,
-                              ),
-                              recognizer: TapGestureRecognizer()..onTap = () {
-                                Navigator.pushNamed(context, SignupScreen.name);
-                              },
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
+                    SizedBox(height: 32),
+                    Fields(),
+                    SizedBox(height: 8),
+                    AuthButton(
+                      text: 'SignIn',
+                      ontap: () {
+                        if (_formKey.currentState!.validate()) {}
+                      },
+                    ),
+                    SizedBox(height: 64),
+                    BottomWidgets(),
+                  ],
+                ),
               ),
             ),
           ),
         ),
       ),
     );
+  }
+
+  Widget BottomWidgets() {
+    return Column(
+      children: [
+        GestureDetector(
+          onTap: () {
+            Navigator.pushNamed(context, EmailVerifyScreen.name);
+          },
+          child: Text(
+            'Forget password',
+            style: TextStyle(
+              color: Colors.grey,
+              fontSize: 20,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+        SizedBox(height: 8),
+        RichText(
+          text: TextSpan(
+            text: "Don't have an account  ",
+            style: TextStyle(color: Colors.black, fontSize: 18),
+            children: [
+              TextSpan(
+                text: "SignUp",
+                style: TextStyle(color: AppColors.themeColors1, fontSize: 18),
+                recognizer: TapGestureRecognizer()
+                  ..onTap = () {
+                    Navigator.pushNamed(context, SignupScreen.name);
+                  },
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget Fields() {
+    return Column(
+      children: [
+        TextFormField(
+          autovalidateMode: AutovalidateMode.onUserInteraction,
+          controller: _emailController,
+          validator: (String? value) {
+            if (value!.isEmpty) {
+              return 'Enter your email';
+            }
+            return null;
+          },
+          decoration: InputDecoration(hintText: 'Email'),
+        ),
+        SizedBox(height: 8),
+        TextFormField(
+          autovalidateMode: AutovalidateMode.onUserInteraction,
+          controller: _passwordController,
+          validator: (String? value) {
+            if (value!.isEmpty) {
+              return 'Enter your password';
+            } else if (value.length < 6) {
+              return "Your password must be at lest 6 character";
+            }
+            return null;
+          },
+          decoration: InputDecoration(hintText: 'Password'),
+        ),
+      ],
+    );
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    _emailController.dispose();
+    _passwordController.dispose();
   }
 }

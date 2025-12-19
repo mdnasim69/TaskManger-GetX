@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:taskmanager/App/AppColors.dart';
+import 'package:taskmanager/View/Screens/EmailVerify_screen.dart';
+import 'package:taskmanager/View/Screens/OtpVerify_screen.dart';
+import 'package:taskmanager/View/Screens/SetPassword_screen.dart';
 import 'package:taskmanager/View/Screens/SignIn_screen.dart';
 import 'package:taskmanager/View/Screens/SignUp_screen.dart';
 import 'package:taskmanager/View/Screens/Splash_screen.dart';
@@ -39,6 +42,12 @@ class TaskManager extends StatelessWidget {
           widget = SigninScreen();
         }else if (setting.name == SignupScreen.name) {
           widget = SignupScreen();
+        }else if (setting.name == EmailVerifyScreen.name) {
+          widget = EmailVerifyScreen();
+        }else if (setting.name == OtpVerifyScreen.name) {
+          widget = OtpVerifyScreen();
+        }else if (setting.name == SetPasswordScreen.name) {
+          widget = SetPasswordScreen();
         } else {
           widget = SizedBox();
         }

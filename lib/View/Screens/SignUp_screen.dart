@@ -1,6 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:taskmanager/App/AppColors.dart';
+import 'package:taskmanager/View/Screens/SignIn_screen.dart';
 import 'package:taskmanager/View/Widgets/BackgroundWidget.dart';
 
 import '../Widgets/AuthButton.dart';
@@ -54,10 +55,10 @@ class _SignupScreenState extends State<SignupScreen> {
               ),
               SizedBox(height: 8),
               TextFormField(
-                controller: _emailController,
+                controller: _firstNameController,
                 validator: (String? value) {
                   if (value!.isEmpty) {
-                    return 'Enter your email';
+                    return 'Enter your first name';
                   }
                   return null;
                 },
@@ -65,10 +66,11 @@ class _SignupScreenState extends State<SignupScreen> {
               ),
               SizedBox(height: 8),
               TextFormField(
-                controller: _emailController,
+                autovalidateMode: AutovalidateMode.onUserInteraction,
+                controller: _lastNameController,
                 validator: (String? value) {
                   if (value!.isEmpty) {
-                    return 'Enter your email';
+                    return 'Enter your last name';
                   }
                   return null;
                 },
@@ -76,10 +78,11 @@ class _SignupScreenState extends State<SignupScreen> {
               ),
               SizedBox(height: 8),
               TextFormField(
-                controller: _emailController,
+                autovalidateMode: AutovalidateMode.onUserInteraction,
+                controller: _mobileController,
                 validator: (String? value) {
                   if (value!.isEmpty) {
-                    return 'Enter your email';
+                    return 'Enter your mobile number';
                   }
                   return null;
                 },
@@ -87,17 +90,25 @@ class _SignupScreenState extends State<SignupScreen> {
               ),
               SizedBox(height: 8),
               TextFormField(
-                controller: _emailController,
+                controller: _passwordController,
                 validator: (String? value) {
                   if (value!.isEmpty) {
-                    return 'Enter your email';
+                    return 'Enter your password';
+                  }
+                  if (value.length < 6) {
+                    return 'your password must be at lest 6 character';
                   }
                   return null;
                 },
                 decoration: InputDecoration(hintText: 'Password'),
               ),
               SizedBox(height: 8),
-              AuthButton(text: 'SignIn'),
+              AuthButton(
+                text: 'SignIn',
+                ontap: () {
+                  if (_formKey.currentState!.validate()) {}
+                },
+              ),
               SizedBox(height: 64),
 
               SizedBox(height: 8),
@@ -114,7 +125,11 @@ class _SignupScreenState extends State<SignupScreen> {
                       ),
                       recognizer: TapGestureRecognizer()
                         ..onTap = () {
-                          Navigator.pop(context);
+                          Navigator.pushNamedAndRemoveUntil(
+                            context,
+                            SigninScreen.name,
+                            (predicate) => false,
+                          );
                         },
                     ),
                   ],
