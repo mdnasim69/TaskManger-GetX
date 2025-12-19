@@ -2,6 +2,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:taskmanager/App/AppColors.dart';
 import 'package:taskmanager/View/Screens/EmailVerify_screen.dart';
+import 'package:taskmanager/View/Screens/Home.dart';
 import 'package:taskmanager/View/Screens/SignUp_screen.dart';
 import 'package:taskmanager/View/Widgets/BackgroundWidget.dart';
 
@@ -51,7 +52,9 @@ class _SigninScreenState extends State<SigninScreen> {
                     AuthButton(
                       text: 'SignIn',
                       ontap: () {
-                        if (_formKey.currentState!.validate()) {}
+                        if (_formKey.currentState!.validate()) {
+                          Navigator.pushNamedAndRemoveUntil(context, Home.name, (v)=>false);
+                        }
                       },
                     ),
                     SizedBox(height: 64),

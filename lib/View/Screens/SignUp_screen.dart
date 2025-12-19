@@ -43,65 +43,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 ),
               ),
               SizedBox(height: 32),
-              TextFormField(
-                controller: _emailController,
-                validator: (String? value) {
-                  if (value!.isEmpty) {
-                    return 'Enter your email';
-                  }
-                  return null;
-                },
-                decoration: InputDecoration(hintText: 'Email'),
-              ),
-              SizedBox(height: 8),
-              TextFormField(
-                controller: _firstNameController,
-                validator: (String? value) {
-                  if (value!.isEmpty) {
-                    return 'Enter your first name';
-                  }
-                  return null;
-                },
-                decoration: InputDecoration(hintText: 'First Name'),
-              ),
-              SizedBox(height: 8),
-              TextFormField(
-                autovalidateMode: AutovalidateMode.onUserInteraction,
-                controller: _lastNameController,
-                validator: (String? value) {
-                  if (value!.isEmpty) {
-                    return 'Enter your last name';
-                  }
-                  return null;
-                },
-                decoration: InputDecoration(hintText: 'Last Name'),
-              ),
-              SizedBox(height: 8),
-              TextFormField(
-                autovalidateMode: AutovalidateMode.onUserInteraction,
-                controller: _mobileController,
-                validator: (String? value) {
-                  if (value!.isEmpty) {
-                    return 'Enter your mobile number';
-                  }
-                  return null;
-                },
-                decoration: InputDecoration(hintText: 'Mobile'),
-              ),
-              SizedBox(height: 8),
-              TextFormField(
-                controller: _passwordController,
-                validator: (String? value) {
-                  if (value!.isEmpty) {
-                    return 'Enter your password';
-                  }
-                  if (value.length < 6) {
-                    return 'your password must be at lest 6 character';
-                  }
-                  return null;
-                },
-                decoration: InputDecoration(hintText: 'Password'),
-              ),
+              Fields(),
               SizedBox(height: 8),
               AuthButton(
                 text: 'SignIn',
@@ -142,6 +84,72 @@ class _SignupScreenState extends State<SignupScreen> {
     );
   }
 
+  Widget Fields() {
+    return Column(
+      children: [
+        TextFormField(
+          controller: _emailController,
+          validator: (String? value) {
+            if (value!.isEmpty) {
+              return 'Enter your email';
+            }
+            return null;
+          },
+          decoration: InputDecoration(hintText: 'Email'),
+        ),
+        SizedBox(height: 8),
+        TextFormField(
+          controller: _firstNameController,
+          validator: (String? value) {
+            if (value!.isEmpty) {
+              return 'Enter your first name';
+            }
+            return null;
+          },
+          decoration: InputDecoration(hintText: 'First Name'),
+        ),
+        SizedBox(height: 8),
+        TextFormField(
+          autovalidateMode: AutovalidateMode.onUserInteraction,
+          controller: _lastNameController,
+          validator: (String? value) {
+            if (value!.isEmpty) {
+              return 'Enter your last name';
+            }
+            return null;
+          },
+          decoration: InputDecoration(hintText: 'Last Name'),
+        ),
+        SizedBox(height: 8),
+        TextFormField(
+          autovalidateMode: AutovalidateMode.onUserInteraction,
+          controller: _mobileController,
+          validator: (String? value) {
+            if (value!.isEmpty) {
+              return 'Enter your mobile number';
+            }
+            return null;
+          },
+          decoration: InputDecoration(hintText: 'Mobile'),
+        ),
+        SizedBox(height: 8),
+        TextFormField(
+          controller: _passwordController,
+          validator: (String? value) {
+            if (value!.isEmpty) {
+              return 'Enter your password';
+            }
+            if (value.length < 6) {
+              return 'your password must be at lest 6 character';
+            }
+            return null;
+          },
+          decoration: InputDecoration(hintText: 'Password'),
+        ),
+      ],
+    );
+  }
+
   Widget Body({required Widget child}) {
     return SvgBackground(
       child: Padding(
@@ -152,5 +160,16 @@ class _SignupScreenState extends State<SignupScreen> {
         ),
       ),
     );
+  }
+
+  void dispose() {
+    // TODO: implement dispose
+    super.dispose();
+    _emailController.dispose();
+    _firstNameController.dispose();
+    _lastNameController.dispose();
+    _mobileController.dispose();
+    _passwordController.dispose();
+    _emailController.dispose();
   }
 }

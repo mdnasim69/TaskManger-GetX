@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:taskmanager/App/AppColors.dart';
 import 'package:taskmanager/View/Screens/EmailVerify_screen.dart';
+import 'package:taskmanager/View/Screens/Home.dart';
 import 'package:taskmanager/View/Screens/OtpVerify_screen.dart';
 import 'package:taskmanager/View/Screens/SetPassword_screen.dart';
 import 'package:taskmanager/View/Screens/SignIn_screen.dart';
 import 'package:taskmanager/View/Screens/SignUp_screen.dart';
 import 'package:taskmanager/View/Screens/Splash_screen.dart';
+import 'package:taskmanager/View/Screens/UpdateProfile.dart';
 
 class TaskManager extends StatelessWidget {
   const TaskManager({super.key});
@@ -48,7 +50,11 @@ class TaskManager extends StatelessWidget {
           widget = OtpVerifyScreen();
         }else if (setting.name == SetPasswordScreen.name) {
           widget = SetPasswordScreen();
-        } else {
+        } else if (setting.name == UpdateProfileScreen.name) {
+          widget = UpdateProfileScreen();
+        }else if (setting.name == Home.name) {
+          widget = Home();
+        }else {
           widget = SizedBox();
         }
         return MaterialPageRoute(
