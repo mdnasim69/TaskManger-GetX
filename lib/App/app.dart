@@ -1,0 +1,53 @@
+import 'package:flutter/material.dart';
+import 'package:taskmanager/App/AppColors.dart';
+import 'package:taskmanager/View/Screens/SignIn_screen.dart';
+import 'package:taskmanager/View/Screens/SignUp_screen.dart';
+import 'package:taskmanager/View/Screens/Splash_screen.dart';
+
+class TaskManager extends StatelessWidget {
+  const TaskManager({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      theme: ThemeData(
+        inputDecorationTheme: InputDecorationTheme(
+          fillColor: Colors.white,
+          filled: true,
+          contentPadding: EdgeInsets.symmetric(vertical: 3, horizontal: 6),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(8),
+            borderSide: BorderSide(color: AppColors.themeColors1, width: 1.5),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(8),
+            borderSide: BorderSide(color: AppColors.themeColors1, width: 1.5),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(8),
+            borderSide: BorderSide(color: AppColors.themeColors1, width: 1.5),
+          ),
+        ),
+      ),
+      debugShowCheckedModeBanner: false,
+      initialRoute: SplashScreen.name,
+      onGenerateRoute: (RouteSettings setting) {
+        late Widget widget;
+        if (setting.name == SplashScreen.name) {
+          widget = SplashScreen();
+        } else if (setting.name == SigninScreen.name) {
+          widget = SigninScreen();
+        }else if (setting.name == SignupScreen.name) {
+          widget = SignupScreen();
+        } else {
+          widget = SizedBox();
+        }
+        return MaterialPageRoute(
+          builder: (context) {
+            return widget;
+          },
+        );
+      },
+    );
+  }
+}
