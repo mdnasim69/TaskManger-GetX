@@ -1,8 +1,10 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:taskmanager/App/AppColors.dart';
 import 'package:taskmanager/View/Screens/SignIn_screen.dart';
 import 'package:taskmanager/View/Widgets/BackgroundWidget.dart';
+import 'package:taskmanager/View/Widgets/TM_AppBar.dart';
 
 import '../Widgets/AuthButton.dart';
 
@@ -16,6 +18,8 @@ class UpdateProfileScreen extends StatefulWidget {
 }
 
 class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
+  ImagePicker imagePicker = ImagePicker();
+
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _firstNameController = TextEditingController();
   final TextEditingController _lastNameController = TextEditingController();
@@ -23,9 +27,12 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
   final TextEditingController _passwordController = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
+  XFile? image;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar:TM_AppBar(ShowUpdateProfile:false,),
       body: Body(
         child: Form(
           key: _formKey,
@@ -46,37 +53,12 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
               Fields(),
               SizedBox(height: 8),
               AuthButton(
-                text: 'SignIn',
+                text: 'Update',
                 ontap: () {
                   if (_formKey.currentState!.validate()) {}
                 },
               ),
               SizedBox(height: 64),
-
-              SizedBox(height: 8),
-              RichText(
-                text: TextSpan(
-                  text: "Already have an account  ",
-                  style: TextStyle(color: Colors.black, fontSize: 18),
-                  children: [
-                    TextSpan(
-                      text: "SignIn",
-                      style: TextStyle(
-                        color: AppColors.themeColors1,
-                        fontSize: 18,
-                      ),
-                      recognizer: TapGestureRecognizer()
-                        ..onTap = () {
-                          Navigator.pushNamedAndRemoveUntil(
-                            context,
-                            SigninScreen.name,
-                            (predicate) => false,
-                          );
-                        },
-                    ),
-                  ],
-                ),
-              ),
             ],
           ),
         ),
@@ -87,6 +69,50 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
   Widget Fields() {
     return Column(
       children: [
+        GestureDetector(
+          onTap:PickImage,
+          child: SizedBox(
+            height: 50,
+            child: Row(
+              children: [
+                Container(
+                  alignment: Alignment.center,
+                  width: 100,
+                  decoration: BoxDecoration(
+                    color: Colors.grey,
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(8),
+                      bottomLeft: Radius.circular(8),
+                    ),
+                  ),
+                  child: Text("Photo"),
+                ),
+                Expanded(
+                  child: Container(height: 50,
+                    alignment: Alignment.centerLeft,
+                    width: double.maxFinite,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.only(
+                        bottomRight: Radius.circular(8),
+                        topRight: Radius.circular(8),
+                      ),
+                      border: Border.all(
+                        color: AppColors.themeColors1,
+                        width: 1.5,
+                      ),
+                    ),
+                    child: Text(
+                      image == null ? "  No Item Selected" : "   ${image!.name}",
+                      style: TextStyle(overflow: TextOverflow.ellipsis),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        SizedBox(height: 8),
         TextFormField(
           controller: _emailController,
           validator: (String? value) {
@@ -161,9 +187,20 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
       ),
     );
   }
+
+  void PickImage() async {
+    XFile? pickedImage = await imagePicker.pickImage(
+      source: ImageSource.camera,
+    );
+
+    if (pickedImage != null) {
+      image = pickedImage;
+      setState(() {});
+    }
+  }
+
   @override
   void dispose() {
-    // TODO: implement dispose
     super.dispose();
     _emailController.dispose();
     _firstNameController.dispose();

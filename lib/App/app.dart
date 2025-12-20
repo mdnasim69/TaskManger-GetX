@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:taskmanager/App/AppColors.dart';
+import 'package:taskmanager/View/Screens/AddNewTask_screen.dart';
 import 'package:taskmanager/View/Screens/EmailVerify_screen.dart';
 import 'package:taskmanager/View/Screens/Home.dart';
 import 'package:taskmanager/View/Screens/OtpVerify_screen.dart';
@@ -54,6 +55,8 @@ class TaskManager extends StatelessWidget {
           widget = UpdateProfileScreen();
         }else if (setting.name == Home.name) {
           widget = Home();
+        }else if (setting.name == AddNewTaskScreen.name) {
+          widget = AddNewTaskScreen();
         }else {
           widget = SizedBox();
         }
