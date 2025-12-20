@@ -6,7 +6,7 @@ import '../../App/AppColors.dart';
 class TM_AppBar extends StatelessWidget implements PreferredSizeWidget {
   const TM_AppBar({super.key,  this.ShowUpdateProfile=true});
 
-  final bool ShowUpdateProfile;
+  final bool ShowUpdateProfile ;
 
   @override
   Widget build(BuildContext context) {
