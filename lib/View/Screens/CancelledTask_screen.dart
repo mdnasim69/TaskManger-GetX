@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:taskmanager/View/Controller/TaskList_controller.dart';
 
 import '../Widgets/TaskItem.dart';
 
@@ -10,6 +12,14 @@ class CancelledTaskScreen extends StatefulWidget {
 }
 
 class _CancelledTaskScreenState extends State<CancelledTaskScreen> {
+
+  @override
+  void initState() {
+    _cancelledTask();
+    super.initState();
+  }
+  TaskListController taskListController = Get.find<TaskListController>();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -23,19 +33,27 @@ class _CancelledTaskScreenState extends State<CancelledTaskScreen> {
 
   Widget TaskItemListView() {
     return Expanded(
-      child: ListView.builder(
-        itemCount: 12,
-        itemBuilder: (context, index) {
-          return TaskItem(
-            colors: Colors.redAccent,
-            title: 'my first task',
-            description:
-                "hello every one , i am nasim , i am a flutter app developer . I have been learning flutter for 1 years ",
-            date: '12.12.2025',
-            status: 'completed',
+      child: GetBuilder<TaskListController>(
+        builder: (controller) {
+          return Visibility(
+            visible: controller.Loading == false,
+            replacement: Center(child: CircularProgressIndicator()),
+            child: ListView.builder(
+              itemCount: controller.TaskList.length,
+              itemBuilder: (context, index) {
+                return TaskItem(
+                  color: Colors.red,
+                  taskModel: controller.TaskList[index],
+                );
+              },
+            ),
           );
         },
       ),
     );
+  }
+
+  _cancelledTask() async {
+    bool res = await taskListController.Task("Cancelled");
   }
 }

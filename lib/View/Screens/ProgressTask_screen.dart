@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:taskmanager/View/Controller/TaskCount_controller.dart';
+import 'package:taskmanager/View/Controller/TaskList_controller.dart';
 
 import '../Widgets/TaskItem.dart';
 
@@ -11,7 +14,16 @@ class ProgressTaskScreen extends StatefulWidget {
 
 class _ProgressTaskScreenState extends State<ProgressTaskScreen> {
   @override
+  void initState() {
+    _progressTask();
+    super.initState();
+  }
+
+  TaskListController taskListController = Get.find<TaskListController>();
+
+  @override
   Widget build(BuildContext context) {
+
     return Scaffold(
       backgroundColor: Colors.grey.shade100,
       body: Padding(
@@ -23,19 +35,27 @@ class _ProgressTaskScreenState extends State<ProgressTaskScreen> {
 
   Widget TaskItemListView() {
     return Expanded(
-      child: ListView.builder(
-        itemCount: 12,
-        itemBuilder: (context, index) {
-          return TaskItem(
-            colors: Colors.blue,
-            title: 'my first task',
-            description:
-                "hello every one , i am nasim , i am a flutter app developer . I have been learning flutter for 1 years ",
-            date: '12.12.2025',
-            status: 'completed',
+      child: GetBuilder<TaskListController>(
+        builder: (controller) {
+          return Visibility(
+            visible: controller.Loading == false,
+            replacement: Center(child: CircularProgressIndicator()),
+            child: ListView.builder(
+              itemCount: controller.TaskList.length,
+              itemBuilder: (context, index) {
+                return TaskItem(
+                  color: Colors.blue,
+                  taskModel: controller.TaskList[index],
+                );
+              },
+            ),
           );
         },
       ),
     );
+  }
+
+  _progressTask() async {
+    bool res = await taskListController.Task("Progress");
   }
 }

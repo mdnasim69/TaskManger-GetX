@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:taskmanager/View/Controller/AddNewTask_controller.dart';
 import 'package:taskmanager/View/Widgets/AuthButton.dart';
 import 'package:taskmanager/View/Widgets/BackgroundWidget.dart';
+import 'package:taskmanager/View/Widgets/Message.dart';
 import 'package:taskmanager/View/Widgets/TM_AppBar.dart';
 
 class AddNewTaskScreen extends StatefulWidget {
@@ -13,6 +16,10 @@ class AddNewTaskScreen extends StatefulWidget {
 }
 
 class _AddNewTaskScreenState extends State<AddNewTaskScreen> {
+  AddNewTaskController addNewTaskController = Get.find<AddNewTaskController>();
+  TextEditingController _titleController = TextEditingController();
+  TextEditingController _descriptionController = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -36,18 +43,31 @@ class _AddNewTaskScreenState extends State<AddNewTaskScreen> {
                     ),
                   ),
                   SizedBox(height: 24),
-                  TextFormField(decoration: InputDecoration(
-                      hintText: 'Title'
-                  ),),
-                  SizedBox(height: 8),
                   TextFormField(
-                    maxLines: 6,
-                    decoration: InputDecoration(
-                      hintText: 'Description'
-                    ),
+                    controller: _titleController,
+                    decoration: InputDecoration(hintText: 'Title'),
                   ),
                   SizedBox(height: 8),
-                  AuthButton(text: 'Add', ontap: () {}),
+                  TextFormField(
+                    controller: _descriptionController,
+                    maxLines: 6,
+                    decoration: InputDecoration(hintText: 'Description'),
+                  ),
+                  SizedBox(height: 8),
+                  GetBuilder<AddNewTaskController>(
+                    builder: (context) {
+                      return Visibility(
+                        visible:addNewTaskController.Loading==false,
+                        replacement: Center(child: CircularProgressIndicator(),),
+                        child: AuthButton(
+                          text: 'Add',
+                          ontap: () {
+                            _addNew();
+                          },
+                        ),
+                      );
+                    }
+                  ),
                 ],
               ),
             ),
@@ -55,5 +75,22 @@ class _AddNewTaskScreenState extends State<AddNewTaskScreen> {
         ),
       ),
     );
+  }
+
+  _addNew() async {
+    Map<String, dynamic> Body = {
+      "title": _titleController.text.trim(),
+      "description": _descriptionController.text.trim(),
+      "status": "New",
+    };
+    bool res = await addNewTaskController.AddNewTask(Body);
+    if (res) {
+      ShowMessage(context, "Added");
+      _titleController.clear();
+      _descriptionController.clear();
+    } else {
+      ShowMessage(context, addNewTaskController.errorMsg.toString(), true);
+    }
+
   }
 }

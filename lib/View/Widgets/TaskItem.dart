@@ -1,20 +1,14 @@
 
 import 'package:flutter/material.dart';
+import 'package:taskmanager/Data/Model/TaskModel.dart';
 
 class TaskItem extends StatelessWidget {
   const TaskItem({
-    super.key,
-    required this.title,
-    required this.description,
-    required this.date,
-    required this.status, required this.colors,
+    super.key, required this.taskModel, required this.color,
   });
 
-  final String title;
-  final String description;
-  final String date;
-  final String status;
-  final Color colors;
+ final TaskModel taskModel;
+ final Color color;
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +26,7 @@ class TaskItem extends StatelessWidget {
             borderRadius: BorderRadius.circular(16),
           ),
           title: Text(
-            title,
+            taskModel.title,
             style: TextStyle(color: Colors.black, fontWeight: FontWeight.w700),
           ),
           subtitle: Column(
@@ -40,15 +34,15 @@ class TaskItem extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                description,
+                taskModel.description,
                 style: TextStyle(overflow: TextOverflow.visible),
               ),
-              Text("Date:${date}", style: TextStyle(color: Colors.blue)),
+              Text("Date:${taskModel.createDate} ", style: TextStyle(color: Colors.blue)),
               Row(
                 children: [
                   Chip(
-                    label: Text(status),
-                    backgroundColor: colors,
+                    label: Text(taskModel.status),
+                    backgroundColor: color,
                     padding: EdgeInsets.symmetric(horizontal: 2, vertical: 0),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),

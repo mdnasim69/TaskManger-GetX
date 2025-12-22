@@ -1,12 +1,12 @@
-class NewTaskModel {
+class TaskModel {
   final String id;
   final String title;
   final String description;
   final String status;
   final String email;
-  final DateTime createDate;
+  final String createDate;
 
-  NewTaskModel({
+  TaskModel({
     required this.id,
     required this.title,
     required this.description,
@@ -15,14 +15,14 @@ class NewTaskModel {
     required this.createDate,
   });
 
-  factory NewTaskModel.formJson(Map<String, dynamic> Body) {
-    return NewTaskModel(
-      id: Body['_id'],
-      title: Body['title'],
-      description: Body['description'],
-      status: Body['status'],
-      email: Body['email'],
-      createDate: Body['createdDate'],
+  factory TaskModel.formJson(Map<String, dynamic> Body) {
+    return TaskModel(
+      id: Body['_id']??'',
+      title: Body['title']??"",
+      description: Body['description']??'',
+      status: Body['status']??'',
+      email: Body['email']??'',
+      createDate: Body['createdDate']??'',
     );
   }
 }
