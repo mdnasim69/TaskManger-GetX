@@ -1,8 +1,11 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:taskmanager/App/AppColors.dart';
+import 'package:taskmanager/View/Controller/SignUp_controller.dart';
 import 'package:taskmanager/View/Screens/SignIn_screen.dart';
 import 'package:taskmanager/View/Widgets/BackgroundWidget.dart';
+import 'package:taskmanager/View/Widgets/Message.dart';
 
 import '../Widgets/AuthButton.dart';
 
@@ -16,6 +19,9 @@ class SignupScreen extends StatefulWidget {
 }
 
 class _SignupScreenState extends State<SignupScreen> {
+
+  SignUpController signUpController=Get.find<SignUpController>();
+
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _firstNameController = TextEditingController();
   final TextEditingController _lastNameController = TextEditingController();
@@ -45,11 +51,21 @@ class _SignupScreenState extends State<SignupScreen> {
               SizedBox(height: 32),
               Fields(),
               SizedBox(height: 8),
-              AuthButton(
-                text: 'SignIn',
-                ontap: () {
-                  if (_formKey.currentState!.validate()) {}
-                },
+              GetBuilder<SignUpController>(
+                builder: (controller) {
+                  return Visibility(
+                    visible:controller.Loading==false,
+                    replacement:CircularProgressIndicator(),
+                    child: AuthButton(
+                      text: 'SignIn',
+                      ontap: () {
+                        if (_formKey.currentState!.validate()) {
+                        _SignUP();
+                        }
+                      },
+                    ),
+                  );
+                }
               ),
               SizedBox(height: 64),
 
@@ -69,7 +85,7 @@ class _SignupScreenState extends State<SignupScreen> {
                         ..onTap = () {
                           Navigator.pushNamedAndRemoveUntil(
                             context,
-                            SigninScreen.name,
+                            SignInScreen.name,
                             (predicate) => false,
                           );
                         },
@@ -162,8 +178,27 @@ class _SignupScreenState extends State<SignupScreen> {
     );
   }
 
+
+
+  _SignUP()async{
+    Map<String,dynamic> Body ={
+      "email":_emailController.text.trim(),
+      "firstName":_firstNameController.text.trim(),
+      "lastName":_lastNameController.text.trim(),
+      "mobile":_mobileController.text.trim(),
+      "password":_passwordController.text
+    };
+    bool response =await signUpController.SignUp(Body);
+    if(response){
+      ShowMessage(context, "SignUp success",);
+      Navigator.pushNamed(context, SignInScreen.name);
+    }else{
+      ShowMessage(context, signUpController.errorMsg.toString(),true);
+    }
+  }
+
+  @override
   void dispose() {
-    // TODO: implement dispose
     super.dispose();
     _emailController.dispose();
     _firstNameController.dispose();

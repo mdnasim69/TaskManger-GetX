@@ -1,16 +1,20 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:taskmanager/App/AppColors.dart';
+import 'package:taskmanager/View/Controller/OtpVerify_controller.dart';
 import 'package:taskmanager/View/Screens/SetPassword_screen.dart';
 import 'package:taskmanager/View/Screens/SignUp_screen.dart';
 import 'package:taskmanager/View/Widgets/BackgroundWidget.dart';
+import 'package:taskmanager/View/Widgets/Message.dart';
 
 import '../Widgets/AuthButton.dart';
 
 class OtpVerifyScreen extends StatefulWidget {
-  const OtpVerifyScreen({super.key});
+  const OtpVerifyScreen({super.key, required this.email});
 
+  final String email;
   static String name = "/OtpVerifyScreen";
 
   @override
@@ -18,6 +22,7 @@ class OtpVerifyScreen extends StatefulWidget {
 }
 
 class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
+  OtpVerifyController otpVerifyController = Get.find<OtpVerifyController>();
   final TextEditingController _otpController = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
@@ -56,12 +61,22 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                     SizedBox(height: 32),
                     Fields(),
                     SizedBox(height: 8),
-                    AuthButton(
-                      text: 'Next',
-                      ontap: () {
-                        if (_formKey.currentState!.validate()) {
-                          Navigator.pushNamed(context, SetPasswordScreen.name);
-                        }
+                    GetBuilder<OtpVerifyController>(
+                      builder: (controller) {
+                        return Visibility(
+                          visible: controller.Loading == false,
+                          replacement: Center(
+                            child: CircularProgressIndicator(),
+                          ),
+                          child: AuthButton(
+                            text: 'Next',
+                            ontap: () {
+                              if (_formKey.currentState!.validate()) {
+                                _OtpVerify();
+                              }
+                            },
+                          ),
+                        );
                       },
                     ),
                     SizedBox(height: 64),
@@ -104,12 +119,12 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal:16.0),
+          padding: const EdgeInsets.symmetric(horizontal: 16.0),
           child: PinCodeTextField(
             length: 6,
             obscureText: false,
             animationType: AnimationType.fade,
-            keyboardType:TextInputType.text,
+            keyboardType: TextInputType.text,
             pinTheme: PinTheme(
               shape: PinCodeFieldShape.box,
               borderRadius: BorderRadius.circular(16),
@@ -136,6 +151,19 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
         SizedBox(height: 8),
       ],
     );
+  }
+
+  _OtpVerify() async {
+    bool response = await otpVerifyController.OtpVerify(
+      widget.email,
+      _otpController.text,
+    );
+    if (response) {
+      ShowMessage(context, "sent", );
+      Navigator.pushNamed(context, SetPasswordScreen.name);
+    } else {
+      ShowMessage(context, otpVerifyController.errorMsg.toString(), true);
+    }
   }
 
   @override

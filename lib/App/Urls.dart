@@ -1,0 +1,14 @@
+class Urls {
+  static String _baseUrl = "http://35.73.30.144:2005/api/v1";
+  static String SignUpUrl = '$_baseUrl/Registration';
+  static String SignInUrl = '$_baseUrl/Login';
+
+  static String EmailVerifyUrl(String email) =>
+      '$_baseUrl/RecoverVerifyEmail/$email';
+
+  static String OtpVerifyUrl(String otp, String email) =>
+      '$_baseUrl/RecoverVerifyOtp/$email/$otp';
+
+  static String TaskCount = '$_baseUrl/taskStatusCount';
+
+}

@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:taskmanager/Utils/ImagePath.dart';
+import 'package:taskmanager/View/Controller/AuthController.dart';
+import 'package:taskmanager/View/Screens/Home.dart';
 import 'package:taskmanager/View/Screens/SignIn_screen.dart';
+
 class SplashScreen extends StatefulWidget {
   static String name = 'splash_screen';
 
@@ -11,15 +14,26 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-@override
+  @override
   void initState() {
     moveToNextScreen();
     super.initState();
   }
 
-  moveToNextScreen()async{
-    await Future.delayed(Duration(seconds:3));
-    Navigator.pushNamedAndRemoveUntil(context, SigninScreen.name, (predicate)=>false);
+  moveToNextScreen() async {
+    await Future.delayed(Duration(seconds: 3));
+   //
+    if (await AuthController.IsLogin()) {
+      Navigator.pushNamedAndRemoveUntil(context, Home.name, (v) {
+        return false;
+      });
+    } else {
+      Navigator.pushNamedAndRemoveUntil(
+        context,
+        SignInScreen.name,
+        (predicate) => false,
+      );
+    }
   }
 
   @override
@@ -37,8 +51,10 @@ class _SplashScreenState extends State<SplashScreen> {
             Text(
               "Task Manager",
               style: TextStyle(
-                  color: Colors.black,
-                  fontWeight: FontWeight.w700, fontSize: 22),
+                color: Colors.black,
+                fontWeight: FontWeight.w700,
+                fontSize: 22,
+              ),
             ),
             Expanded(child: SizedBox()),
             CircularProgressIndicator(),

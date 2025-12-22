@@ -1,13 +1,13 @@
 
 import 'package:flutter/material.dart';
+import 'package:taskmanager/Data/Model/CountModel.dart';
 
 class TaskCounter extends StatelessWidget {
   const TaskCounter({
-    super.key, required this.text, required this.count,
+    super.key, required this.countModel,
   });
 
-  final String text;
-  final String count;
+  final CountModel countModel;
 
   @override
   Widget build(BuildContext context) {
@@ -22,13 +22,13 @@ class TaskCounter extends StatelessWidget {
             child: Column(
               children: [
                 Text(
-                  count,
+                  countModel.count.toString(),
                   style: Theme.of(context)
                       .textTheme
                       .displayMedium!
                       .copyWith(fontWeight: FontWeight.bold),
                 ),
-                Text(text,style: Theme.of(context)
+                Text(countModel.id,style: Theme.of(context)
                     .textTheme
                     .bodyMedium!
                     .copyWith(fontWeight: FontWeight.bold),),

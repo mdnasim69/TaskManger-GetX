@@ -1,23 +1,28 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:taskmanager/App/AppColors.dart';
+import 'package:taskmanager/View/Controller/SignIn_controller.dart';
 import 'package:taskmanager/View/Screens/EmailVerify_screen.dart';
 import 'package:taskmanager/View/Screens/Home.dart';
 import 'package:taskmanager/View/Screens/SignUp_screen.dart';
 import 'package:taskmanager/View/Widgets/BackgroundWidget.dart';
+import 'package:taskmanager/View/Widgets/Message.dart';
 
 import '../Widgets/AuthButton.dart';
 
-class SigninScreen extends StatefulWidget {
-  const SigninScreen({super.key});
+class SignInScreen extends StatefulWidget {
+  const SignInScreen({super.key});
 
   static String name = "/signInScreen";
 
   @override
-  State<SigninScreen> createState() => _SigninScreenState();
+  State<SignInScreen> createState() => _SignInScreenState();
 }
 
-class _SigninScreenState extends State<SigninScreen> {
+class _SignInScreenState extends State<SignInScreen> {
+  SignInController signInController = Get.find<SignInController>();
+
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
@@ -49,13 +54,21 @@ class _SigninScreenState extends State<SigninScreen> {
                     SizedBox(height: 32),
                     Fields(),
                     SizedBox(height: 8),
-                    AuthButton(
-                      text: 'SignIn',
-                      ontap: () {
-                        if (_formKey.currentState!.validate()) {
-                          Navigator.pushNamedAndRemoveUntil(context, Home.name, (v)=>false);
-                        }
-                      },
+                    GetBuilder<SignInController>(
+                      builder: (controller) {
+                        return Visibility(
+                          visible:controller.Loading==false,
+                          replacement:Center(child: CircularProgressIndicator(),),
+                          child: AuthButton(
+                            text: 'SignIn',
+                            ontap: () {
+                              if (_formKey.currentState!.validate()) {
+                                _SignIn();
+                              }
+                            },
+                          ),
+                        );
+                      }
                     ),
                     SizedBox(height: 64),
                     BottomWidgets(),
@@ -132,10 +145,24 @@ class _SigninScreenState extends State<SigninScreen> {
             }
             return null;
           },
-          decoration: InputDecoration(hintText: 'Password'),
+          decoration: InputDecoration(hintText:'Password'),
         ),
       ],
     );
+  }
+
+  _SignIn() async {
+    Map<String, dynamic> Body = {
+      "email": _emailController.text.trim(),
+      "password": _passwordController.text.trim(),
+    };
+    bool response = await signInController.SignIn(Body);
+    if (response) {
+      ShowMessage(context, "Login successful");
+      Navigator.pushNamedAndRemoveUntil(context, Home.name, (predicate)=>false);
+    } else {
+      ShowMessage(context, signInController.errorMsg.toString());
+    }
   }
 
   @override

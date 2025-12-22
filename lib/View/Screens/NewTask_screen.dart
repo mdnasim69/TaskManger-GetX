@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:taskmanager/View/Controller/TaskCount_controller.dart';
 import '../Widgets/TaskCounter.dart';
 import '../Widgets/TaskItem.dart';
 
@@ -10,6 +12,13 @@ class NewTaskScreen extends StatefulWidget {
 }
 
 class _NewTaskScreenState extends State<NewTaskScreen> {
+  @override
+   late TaskCountController taskCountController=Get.find<TaskCountController>();
+  void initState() {
+   _taskCount();
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(backgroundColor: Colors.grey.shade100,
@@ -40,13 +49,23 @@ class _NewTaskScreenState extends State<NewTaskScreen> {
   Widget TaskCountListView() {
     return SizedBox(
       height: 110,
-      child: ListView.builder(
-        scrollDirection: Axis.horizontal,
-        itemCount: 4,
-        itemBuilder: (context, index) {
-          return TaskCounter(text: 'Cancelled', count: '88');
-        },
+      child: GetBuilder<TaskCountController>(
+        builder: (controller) {
+          return Visibility(visible: controller.Loading==false,
+            replacement: Center(child: CircularProgressIndicator(),),
+            child: ListView.builder(
+              scrollDirection: Axis.horizontal,
+              itemCount: controller.TaskCountList.length,
+              itemBuilder: (context, index) {
+                return TaskCounter(countModel: controller.TaskCountList[index],);
+              },
+            ),
+          );
+        }
       ),
     );
+  }
+  _taskCount()async{
+    bool res =await taskCountController.TaskCount();
   }
 }

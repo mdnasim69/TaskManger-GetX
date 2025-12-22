@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:taskmanager/App/AppColors.dart';
+import 'package:taskmanager/View/Controller/Binder.dart';
 import 'package:taskmanager/View/Screens/AddNewTask_screen.dart';
 import 'package:taskmanager/View/Screens/EmailVerify_screen.dart';
 import 'package:taskmanager/View/Screens/Home.dart';
@@ -15,7 +17,8 @@ class TaskManager extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return GetMaterialApp(
+      initialBinding:ControllerBinder(),
       theme: ThemeData(
         inputDecorationTheme: InputDecorationTheme(
           fillColor: Colors.white,
@@ -41,14 +44,15 @@ class TaskManager extends StatelessWidget {
         late Widget widget;
         if (setting.name == SplashScreen.name) {
           widget = SplashScreen();
-        } else if (setting.name == SigninScreen.name) {
-          widget = SigninScreen();
+        } else if (setting.name == SignInScreen.name) {
+          widget = SignInScreen();
         }else if (setting.name == SignupScreen.name) {
           widget = SignupScreen();
         }else if (setting.name == EmailVerifyScreen.name) {
           widget = EmailVerifyScreen();
         }else if (setting.name == OtpVerifyScreen.name) {
-          widget = OtpVerifyScreen();
+          final String email =setting.arguments as String;
+          widget = OtpVerifyScreen(email: email,);
         }else if (setting.name == SetPasswordScreen.name) {
           widget = SetPasswordScreen();
         } else if (setting.name == UpdateProfileScreen.name) {

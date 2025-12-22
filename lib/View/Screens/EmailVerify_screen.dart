@@ -1,9 +1,12 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:taskmanager/App/AppColors.dart';
+import 'package:taskmanager/View/Controller/EmailVerify_controller.dart';
 import 'package:taskmanager/View/Screens/OtpVerify_screen.dart';
 import 'package:taskmanager/View/Screens/SignUp_screen.dart';
 import 'package:taskmanager/View/Widgets/BackgroundWidget.dart';
+import 'package:taskmanager/View/Widgets/Message.dart';
 
 import '../Widgets/AuthButton.dart';
 
@@ -17,8 +20,10 @@ class EmailVerifyScreen extends StatefulWidget {
 }
 
 class _EmailVerifyScreenState extends State<EmailVerifyScreen> {
+  EmailVerifyController emailVerifyController =
+      Get.find<EmailVerifyController>();
+
   final TextEditingController _emailController = TextEditingController();
-  final TextEditingController _passwordController = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   @override
@@ -56,13 +61,21 @@ class _EmailVerifyScreenState extends State<EmailVerifyScreen> {
                     SizedBox(height: 32),
                     Fields(),
                     SizedBox(height: 8),
-                    AuthButton(
-                      text: 'Next',
-                      ontap: () {
-                        if (_formKey.currentState!.validate()) {
-                          Navigator.pushNamed(context, OtpVerifyScreen.name);
-                        }
-                      },
+                    GetBuilder<EmailVerifyController>(
+                      builder: (controller) {
+                        return Visibility(
+                          visible:controller.Loading==false,
+                          replacement: Center(child: CircularProgressIndicator(),),
+                          child: AuthButton(
+                            text: 'Next',
+                            ontap: () {
+                              if (_formKey.currentState!.validate()) {
+                                _emailVerify();
+                              }
+                            },
+                          ),
+                        );
+                      }
                     ),
                     SizedBox(height: 64),
                     BottomWidgets(context),
@@ -117,6 +130,17 @@ class _EmailVerifyScreenState extends State<EmailVerifyScreen> {
         SizedBox(height: 8),
       ],
     );
+  }
+
+  _emailVerify() async {
+    bool response = await emailVerifyController.EmailVerify(
+      _emailController.text.trim(),
+    );
+    if(response){
+      Navigator.pushNamed(context, OtpVerifyScreen.name,arguments:_emailController.text.trim());
+    }else{
+      ShowMessage(context, emailVerifyController.errorMsg.toString(),true);
+    }
   }
 
   @override
