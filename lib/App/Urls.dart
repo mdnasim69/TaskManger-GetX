@@ -10,4 +10,5 @@ class Urls {
   static String TaskCount = '$_baseUrl/taskStatusCount';
   static String TaskListStatusUrl(String status) => '$_baseUrl/listTaskByStatus/$status';
   static String DeleteTaskUrl(String id) => '$_baseUrl/deleteTask/$id';
+  static String ChangeStatusUrl(String id,String newStatus) => '$_baseUrl/updateTaskStatus/$id/$newStatus';
 }

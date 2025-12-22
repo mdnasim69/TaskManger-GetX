@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:taskmanager/View/Controller/AddNewTask_controller.dart';
+import 'package:taskmanager/View/Controller/ChangeStatus_controller.dart';
 import 'package:taskmanager/View/Controller/DeleteTask_controller.dart';
 import 'package:taskmanager/View/Controller/EmailVerify_controller.dart';
 import 'package:taskmanager/View/Controller/OtpVerify_controller.dart';
@@ -20,6 +21,6 @@ class ControllerBinder extends Bindings{
     Get.put(TaskListController());
     Get.lazyPut(()=>AddNewTaskController());
     Get.lazyPut(()=>DeleteTaskController());
-
+    Get.lazyPut(()=>ChangeStastusController());
   }
 }

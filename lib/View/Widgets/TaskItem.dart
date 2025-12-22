@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:taskmanager/Data/Model/TaskModel.dart';
+import 'package:taskmanager/View/Controller/ChangeStatus_controller.dart';
 import 'package:taskmanager/View/Controller/DeleteTask_controller.dart';
 import 'package:taskmanager/View/Controller/TaskList_controller.dart';
 import 'package:taskmanager/View/Widgets/Message.dart';
@@ -16,8 +17,12 @@ class TaskItem extends StatefulWidget {
 }
 
 class _TaskItemState extends State<TaskItem> {
+  String Status = '';
   DeleteTaskController deleteTaskController = Get.find<DeleteTaskController>();
-  TaskListController taskListController =Get.find<TaskListController>();
+  ChangeStastusController changeStastusController =
+      Get.find<ChangeStastusController>();
+  TaskListController taskListController = Get.find<TaskListController>();
+
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -61,7 +66,85 @@ class _TaskItemState extends State<TaskItem> {
                   ),
                   Spacer(),
                   OutlinedButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      showModalBottomSheet(
+                        context: context,
+                        builder: (context) {
+                          return Container(
+                            height: 320,
+                            padding: EdgeInsets.all(16),
+                            child: StatefulBuilder(
+                              builder: (context, setState) => Column(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceEvenly,
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  RadioListTile(
+                                    value: 'New',
+                                    title: Text(
+                                      'New',
+                                      style: TextStyle(color: Colors.black),
+                                    ),
+                                    groupValue: Status,
+                                    onChanged: (value) {
+                                      Status = value!;
+                                      setState(() {});
+                                    },
+                                  ),
+                                  RadioListTile(
+                                    value: 'Progress',
+                                    title: Text(
+                                      'Progress',
+                                      style: TextStyle(color: Colors.black),
+                                    ),
+                                    groupValue: Status,
+                                    onChanged: (value) {
+                                      Status = value!;
+                                      setState(() {});
+                                    },
+                                  ),
+                                  RadioListTile(
+                                    value: 'Completed',
+                                    title: Text(
+                                      'Completed',
+                                      style: TextStyle(color: Colors.black),
+                                    ),
+                                    groupValue: Status,
+                                    onChanged: (value) {
+                                      Status = value!;
+                                      setState(() {});
+                                    },
+                                  ),
+                                  RadioListTile(
+                                    value: 'Cancelled',
+                                    title: Text(
+                                      'Cancelled',
+                                      style: TextStyle(color: Colors.black),
+                                    ),
+                                    groupValue: Status,
+                                    onChanged: (value) {
+                                      Status = value!;
+                                      setState(() {});
+                                    },
+                                  ),
+                                  ElevatedButton(
+                                    onPressed: () {
+                                      Navigator.pop(context);
+                                      _changeStatus();
+                                    },
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: Colors.amber,
+                                    ),
+                                    child: Text('Change'),
+                                  ),
+                                  SizedBox(height: 8),
+                                ],
+                              ),
+                            ),
+                          );
+                        },
+                      );
+                    },
                     style: OutlinedButton.styleFrom(
                       padding: EdgeInsets.zero,
                       // Zero padding
@@ -112,6 +195,19 @@ class _TaskItemState extends State<TaskItem> {
     bool res = await deleteTaskController.DeleteTask(widget.taskModel.id);
     if (res) {
       ShowMessage(context, "Deleted");
+      taskListController.Task(widget.taskModel.status);
+    } else {
+      ShowMessage(context, deleteTaskController.errorMsg.toString(), true);
+    }
+  }
+
+  _changeStatus() async {
+    bool res = await changeStastusController.ChangeStatus(
+      widget.taskModel.id,
+      Status,
+    );
+    if (res) {
+      ShowMessage(context, "Changed");
       taskListController.Task(widget.taskModel.status);
     } else {
       ShowMessage(context, deleteTaskController.errorMsg.toString(), true);
