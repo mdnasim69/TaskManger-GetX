@@ -1,15 +1,23 @@
-
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:taskmanager/Data/Model/TaskModel.dart';
+import 'package:taskmanager/View/Controller/DeleteTask_controller.dart';
+import 'package:taskmanager/View/Controller/TaskList_controller.dart';
+import 'package:taskmanager/View/Widgets/Message.dart';
 
-class TaskItem extends StatelessWidget {
-  const TaskItem({
-    super.key, required this.taskModel, required this.color,
-  });
+class TaskItem extends StatefulWidget {
+  const TaskItem({super.key, required this.taskModel, required this.color});
 
- final TaskModel taskModel;
- final Color color;
+  final TaskModel taskModel;
+  final Color color;
 
+  @override
+  State<TaskItem> createState() => _TaskItemState();
+}
+
+class _TaskItemState extends State<TaskItem> {
+  DeleteTaskController deleteTaskController = Get.find<DeleteTaskController>();
+  TaskListController taskListController =Get.find<TaskListController>();
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -26,7 +34,7 @@ class TaskItem extends StatelessWidget {
             borderRadius: BorderRadius.circular(16),
           ),
           title: Text(
-            taskModel.title,
+            widget.taskModel.title,
             style: TextStyle(color: Colors.black, fontWeight: FontWeight.w700),
           ),
           subtitle: Column(
@@ -34,15 +42,18 @@ class TaskItem extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                taskModel.description,
+                widget.taskModel.description,
                 style: TextStyle(overflow: TextOverflow.visible),
               ),
-              Text("Date:${taskModel.createDate} ", style: TextStyle(color: Colors.blue)),
+              Text(
+                "Date:${widget.taskModel.createDate} ",
+                style: TextStyle(color: Colors.blue),
+              ),
               Row(
                 children: [
                   Chip(
-                    label: Text(taskModel.status),
-                    backgroundColor: color,
+                    label: Text(widget.taskModel.status),
+                    backgroundColor: widget.color,
                     padding: EdgeInsets.symmetric(horizontal: 2, vertical: 0),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
@@ -66,21 +77,27 @@ class TaskItem extends StatelessWidget {
                     ),
                   ),
                   SizedBox(width: 4),
-                  OutlinedButton(
-                    onPressed: () {},
-                    style: OutlinedButton.styleFrom(
-                      padding: EdgeInsets.zero,
-                      // Zero padding
-                      minimumSize: Size(40, 32),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                    ),
-                    child: Icon(
-                      Icons.delete_outline,
-                      color: Colors.red,
-                      size: 26,
-                    ),
+                  GetBuilder<DeleteTaskController>(
+                    builder: (controller) {
+                      return OutlinedButton(
+                        onPressed: () {
+                          _delete();
+                        },
+                        style: OutlinedButton.styleFrom(
+                          padding: EdgeInsets.zero,
+                          // Zero padding
+                          minimumSize: Size(40, 32),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                        ),
+                        child: Icon(
+                          Icons.delete_outline,
+                          color: Colors.red,
+                          size: 26,
+                        ),
+                      );
+                    },
                   ),
                 ],
               ),
@@ -89,5 +106,15 @@ class TaskItem extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  _delete() async {
+    bool res = await deleteTaskController.DeleteTask(widget.taskModel.id);
+    if (res) {
+      ShowMessage(context, "Deleted");
+      taskListController.Task(widget.taskModel.status);
+    } else {
+      ShowMessage(context, deleteTaskController.errorMsg.toString(), true);
+    }
   }
 }

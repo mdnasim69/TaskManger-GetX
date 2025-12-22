@@ -190,7 +190,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
 
   void PickImage() async {
     XFile? pickedImage = await imagePicker.pickImage(
-      source: ImageSource.camera,
+      source: ImageSource.gallery,
     );
 
     if (pickedImage != null) {

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:taskmanager/App/AppColors.dart';
-import 'package:taskmanager/View/Controller/Binder.dart';
+import 'package:taskmanager/App/Binder.dart';
 import 'package:taskmanager/View/Screens/AddNewTask_screen.dart';
 import 'package:taskmanager/View/Screens/EmailVerify_screen.dart';
 import 'package:taskmanager/View/Screens/Home.dart';

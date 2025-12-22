@@ -2,7 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:taskmanager/Utils/ImagePath.dart';
+import 'package:taskmanager/App/ImagePath.dart';
 
 class SvgBackground extends StatelessWidget {
   const SvgBackground({super.key, required this.child});

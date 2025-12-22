@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:taskmanager/Utils/ImagePath.dart';
+import 'package:taskmanager/App/ImagePath.dart';
 import 'package:taskmanager/View/Controller/AuthController.dart';
 import 'package:taskmanager/View/Screens/Home.dart';
 import 'package:taskmanager/View/Screens/SignIn_screen.dart';
