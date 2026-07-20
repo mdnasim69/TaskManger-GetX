@@ -1,5 +1,5 @@
 class Urls {
-  static String _baseUrl = "http://35.73.30.144:2005/api/v1";
+  static String _baseUrl = "https://task.teamrabbil.com/api/v1";
   static String SignUpUrl = '$_baseUrl/Registration';
   static String SignInUrl = '$_baseUrl/Login';
   static String AddNewTaskUrl = '$_baseUrl/createTask';
